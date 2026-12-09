@@ -1,0 +1,602 @@
+{
+  "info": {
+    "_postman_id": "3e794219-7832-4a87-8c84-7717d809d02b",
+    "name": "DummyJSON Api Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60780445",
+    "_collection_link": "https://go.postman.co/collection/60780445-3e794219-7832-4a87-8c84-7717d809d02b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "// Test 1: Verify HTTP status code",
+              "pm.test(\"Status code is 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Verify response is JSON",
+              "pm.test(\"Response is JSON\", () => {",
+              "    pm.response.to.have.header(\"Content-Type\");",
+              "    pm.expect(",
+              "        pm.response.headers.get(\"Content-Type\")",
+              "    ).to.include(\"application/json\");",
+              "});",
+              "",
+              "// Test 3: Verify API response status",
+              "pm.test(\"API status is ok\", () => {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql(\"ok\");",
+              "});",
+              "",
+              "// Test 4: Verify HTTP method",
+              "pm.test(\"Response method is GET\", () => {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.method).to.eql(\"GET\");",
+              "});",
+              "",
+              "// Test 5: Verify response time",
+              "pm.test(\"Response time is below 3000ms\", () => {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/test",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "test"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all posts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "const response = pm.response.json();",
+              "",
+              "// Test 1: HTTP status",
+              "pm.test(\"Status code is 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Posts array exists",
+              "pm.test(\"Posts array exists\", () => {",
+              "    pm.expect(response.posts).to.be.an(\"array\");",
+              "});",
+              "",
+              "// Test 3: Exactly 10 posts returned",
+              "pm.test(\"Returns 10 posts\", () => {",
+              "    pm.expect(response.posts).to.have.lengthOf(10);",
+              "});",
+              "",
+              "// Test 4: Pagination information",
+              "pm.test(\"Pagination values are correct\", () => {",
+              "    pm.expect(response.limit).to.eql(10);",
+              "    pm.expect(response.skip).to.eql(0);",
+              "});",
+              "",
+              "// Test 5: Total count exists",
+              "pm.test(\"Total posts count is valid\", () => {",
+              "    pm.expect(response.total).to.be.a(\"number\");",
+              "    pm.expect(response.total).to.be.above(0);",
+              "});",
+              "",
+              "// Test 6: First post has required fields",
+              "pm.test(\"Post contains required fields\", () => {",
+              "    const post = response.posts[0];",
+              "",
+              "    pm.expect(post).to.have.property(\"id\");",
+              "    pm.expect(post).to.have.property(\"title\");",
+              "    pm.expect(post).to.have.property(\"body\");",
+              "    pm.expect(post).to.have.property(\"userId\");",
+              "});",
+              "",
+              "// Test 7: Post IDs are unique",
+              "pm.test(\"Post IDs are unique\", () => {",
+              "    const ids = response.posts.map(post => post.id);",
+              "",
+              "    pm.expect(new Set(ids).size).to.eql(ids.length);",
+              "});",
+              "",
+              "// Save first-page IDs for comparison",
+              "const firstPageIds = response.posts.map(post => post.id);",
+              "",
+              "pm.collectionVariables.set(",
+              "    \"firstPagePostIds\",",
+              "    JSON.stringify(firstPageIds)",
+              ");",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/posts?limit=10&skip=0",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "skip",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get second page",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "const response = pm.response.json();",
+              "",
+              "// Test 1: HTTP status",
+              "pm.test(\"Status code is 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Second page returns 10 posts",
+              "pm.test(\"Second page returns 10 posts\", () => {",
+              "    pm.expect(response.posts).to.have.lengthOf(10);",
+              "});",
+              "",
+              "// Test 3: Skip value is 10",
+              "pm.test(\"Pagination skip is 10\", () => {",
+              "    pm.expect(response.skip).to.eql(10);",
+              "});",
+              "",
+              "// Test 4: Limit is 10",
+              "pm.test(\"Pagination limit is 10\", () => {",
+              "    pm.expect(response.limit).to.eql(10);",
+              "});",
+              "",
+              "// Test 5: First and second pages have different posts",
+              "pm.test(\"Second page contains different posts\", () => {",
+              "    const firstPageIds = JSON.parse(",
+              "        pm.collectionVariables.get(\"firstPagePostIds\")",
+              "    );",
+              "",
+              "    const secondPageIds = response.posts.map(post => post.id);",
+              "",
+              "    const overlap = secondPageIds.filter(",
+              "        id => firstPageIds.includes(id)",
+              "    );",
+              "",
+              "    pm.expect(overlap).to.have.lengthOf(0);",
+              "});",
+              "",
+              "// Test 6: Second page has unique IDs",
+              "pm.test(\"Second page IDs are unique\", () => {",
+              "    const ids = response.posts.map(post => post.id);",
+              "    pm.expect(new Set(ids).size).to.eql(ids.length);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/posts?limit=10&skip=10",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "skip",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create new post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "const response = pm.response.json();",
+              "",
+              "// Test 1: Successful HTTP response",
+              "pm.test(\"Status code is 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Response contains a generated ID",
+              "pm.test(\"Post has a generated ID\", () => {",
+              "    pm.expect(response.id).to.be.a(\"number\");",
+              "    pm.expect(response.id).to.be.above(0);",
+              "});",
+              "",
+              "// Test 3: Title matches submitted data",
+              "pm.test(\"Post title matches request\", () => {",
+              "    pm.expect(response.title).to.eql(",
+              "        \"Learning API Testing with Postman\"",
+              "    );",
+              "});",
+              "",
+              "// Test 4: Body matches submitted data",
+              "pm.test(\"Post body matches request\", () => {",
+              "    pm.expect(response.body).to.eql(",
+              "        \"This is my first automated API testing portfolio project.\"",
+              "    );",
+              "});",
+              "",
+              "// Test 5: User ID matches",
+              "pm.test(\"User ID matches request\", () => {",
+              "    pm.expect(response.userId).to.eql(1);",
+              "});",
+              "",
+              "// Test 6: Response time is acceptable",
+              "pm.test(\"Response time is below 3000ms\", () => {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});",
+              "",
+              "// Save generated ID for future requests",
+              "pm.collectionVariables.set(\"createdPostId\", response.id);",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\n{\n    \"title\": \"Learning API Testing with Postman\",\n    \"body\": \"This is my first automated API testing portfolio project.\",\n    \"userId\": 1\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://dummyjson.com/posts/add",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get existing post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Post ID is 1\", () => {",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Post has a title\", () => {",
+              "    pm.expect(response.title).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Post has a body\", () => {",
+              "    pm.expect(response.body).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Post has a valid user ID\", () => {",
+              "    pm.expect(response.userId).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Response contains required fields\", () => {",
+              "    pm.expect(response).to.have.all.keys(",
+              "        \"id\", \"title\", \"body\", \"tags\", \"reactions\", \"views\", \"userId\"",
+              "    );",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update post (PUT)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Updated title is correct\", () => {",
+              "    pm.expect(response.title).to.eql(\"Updated Post Using PUT\");",
+              "});",
+              "",
+              "pm.test(\"Updated body is correct\", () => {",
+              "    pm.expect(response.body).to.eql(",
+              "        \"Learning full resource updates with Postman.\"",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"User ID is correct\", () => {",
+              "    pm.expect(response.userId).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Response contains post ID\", () => {",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Response time is acceptable\", () => {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Post Using PUT\",\n  \"body\": \"Learning full resource updates with Postman.\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update post (PATCH)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Title is updated\", () => {",
+              "    pm.expect(response.title).to.eql(\"Patched Title Only\");",
+              "});",
+              "",
+              "pm.test(\"Post ID is correct\", () => {",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Response contains body\", () => {",
+              "    pm.expect(response.body).to.be.a(\"string\");",
+              "});",
+              "",
+              "pm.test(\"Response time is below 3000ms\", () => {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Patched Title Only\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{\n  \"title\": \"Patched Title Only\"\n}",
+          "host": [
+            "{\n  \"title\""
+          ],
+          "port": " \"Patched Title Only\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response confirms deletion\", () => {",
+              "    pm.expect(response.isDeleted).to.eql(true);",
+              "});",
+              "",
+              "pm.test(\"Response contains deleted post ID\", () => {",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Deletion timestamp exists\", () => {",
+              "    pm.expect(response.deletedOn).to.exist;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Negative Test (Invalid Post ID)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 404\", () => {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"Error response contains a message\", () => {",
+              "    pm.expect(response).to.have.property(\"message\");",
+              "});",
+              "",
+              "pm.test(\"Response time is below 3000ms\", () => {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "firstPagePostIds",
+      "value": ""
+    },
+    {
+      "key": "createdPostId",
+      "value": ""
+    }
+  ]
+}
