@@ -10,24 +10,24 @@
 
 | Test Case ID | Actual Result | Status | Bug ID |
 |---|---|---|---|
-| TC-LOGIN-01 | Execution performed;  | Pass | - |
-| TC-LOGIN-02 | Execution performed;  | Pass | - |
-| TC-LOGIN-03 | Execution performed;  | Pass | - |
-| TC-LOGIN-04 | Execution performed;  | Pass | - |
-| TC-LOGIN-05 | Execution performed;  | Pass | - |
-| TC-PROD-01 | Execution performed;  | Pass | - |
-| TC-PROD-02 | Execution performed;  | Pass | - |
-| TC-PROD-03 | Execution performed;  | Pass | - |
+| TC-LOGIN-01 | Test executed successfully.  | Pass | - |
+| TC-LOGIN-02 | Test executed successfully.  | Pass | - |
+| TC-LOGIN-03 | Test executed successfully.  | Pass | - |
+| TC-LOGIN-04 | Test executed successfully.  | Pass | - |
+| TC-LOGIN-05 | Test executed successfully.  | Pass | - |
+| TC-PROD-01 | Test executed successfully.  | Pass | - |
+| TC-PROD-02 | Test executed successfully.  | Pass | - |
+| TC-PROD-03 | Test executed successfully.  | Pass | - |
 | TC-CART-01 | Test executed successfully. | Pass | - |
 | TC-CART-02 | Test executed successfully. | Pass | - |
 | TC-CART-03 | Test executed successfully. | Pass | - |
 | TC-CART-04 | Test executed successfully. | Pass | - |
-| TC-CHK-01 | Execution performed;  | Pass | - |
-| TC-CHK-02 | Execution performed;  | Pass | - |
-| TC-CHK-03 | Execution performed;  | Pass | - |
-| TC-CHK-04 | Execution performed;  | Pass | - |
-| TC-CHK-05 | Execution performed;  | Pass | - |
-| TC-CHK-06 | Execution performed;  | Pass | - |
+| TC-CHK-01 | Test executed successfully.  | Pass | - |
+| TC-CHK-02 | Test executed successfully.  | Pass | - |
+| TC-CHK-03 | Test executed successfully.  | Pass | - |
+| TC-CHK-04 | Test executed successfully.  | Pass | - |
+| TC-CHK-05 | Test executed successfully.  | Pass | - |
+| TC-CHK-06 | Test executed successfully.  | Pass | - |
 
 ## Additional Testing Observations
 
